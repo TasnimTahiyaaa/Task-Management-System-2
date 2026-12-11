@@ -1,0 +1,112 @@
+﻿@model TaskManagementSystem.Models.UserInfo
+
+@{
+    ViewData["Title"] = "Profile";
+
+    string initial = "?";
+
+    if (!string.IsNullOrWhiteSpace(Model.Name))
+    {
+        initial =
+            Model.Name.Trim()
+                     .Substring(0, 1)
+                     .ToUpper();
+    }
+}
+
+<div class="container page-wrapper">
+
+    <div class="profile-card card">
+
+        <div class="profile-header">
+
+            <div class="profile-avatar">
+                @initial
+            </div>
+
+            <div>
+
+                <h1 class="profile-name">
+                    @Model.Name
+                </h1>
+
+                <div class="profile-email">
+                    @Model.Email
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <dl class="details-list">
+
+            <dt>
+                Name
+            </dt>
+
+            <dd>
+                @Model.Name
+            </dd>
+
+
+            <dt>
+                Email
+            </dt>
+
+            <dd>
+                @Model.Email
+            </dd>
+
+
+            <dt>
+                Date of Birth
+            </dt>
+
+            <dd>
+                @Model.DateOfBirth.ToString("dd MMMM yyyy")
+            </dd>
+
+
+            <dt>
+                User ID
+            </dt>
+
+            <dd>
+                @Model.UserID
+            </dd>
+
+
+            <dt>
+                Created
+            </dt>
+
+            <dd>
+                @Model.CreatedDate.ToString("dd MMMM yyyy")
+            </dd>
+
+        </dl>
+
+
+        <div class="btn-group mt-20">
+
+            <a asp-action="Edit"
+               class="btn btn-primary">
+                Edit Profile
+            </a>
+
+            <a asp-action="ChangePassword"
+               class="btn btn-secondary">
+                Change Password
+            </a>
+
+            <a asp-action="DeleteAccount"
+               class="btn btn-outline">
+                Delete Account
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

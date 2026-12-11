@@ -1,0 +1,279 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+
+    var userName =
+        ViewBag.UserName as string ?? "User";
+
+    var totalProjects =
+        ViewBag.TotalProjects ?? 0;
+
+    var totalTasks =
+        ViewBag.TotalTasks ?? 0;
+
+    var completedTasks =
+        ViewBag.CompletedTasks ?? 0;
+
+    var overdueTasks =
+        ViewBag.OverdueTasks ?? 0;
+
+    var upcomingTasks =
+        ViewBag.UpcomingTasks;
+
+    var projectProgress =
+        ViewBag.ProjectProgress;
+}
+
+<div class="container page-wrapper">
+
+    <div class="dashboard-header">
+
+        <div>
+
+            <h1 class="page-title">
+                Welcome, @userName 💜
+            </h1>
+
+            <p>
+                Here's a quick look at your work.
+            </p>
+
+        </div>
+
+        <div class="btn-group">
+
+            <a asp-controller="Projects"
+               asp-action="Create"
+               class="btn btn-primary">
+                + New Project
+            </a>
+
+            <a asp-controller="Tasks"
+               asp-action="Create"
+               class="btn btn-secondary">
+                + New Task
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="card stat-card">
+
+            <div class="stat-label">
+                Total Projects
+            </div>
+
+            <div class="stat-value">
+                @totalProjects
+            </div>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-label">
+                Total Tasks
+            </div>
+
+            <div class="stat-value">
+                @totalTasks
+            </div>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-label">
+                Completed Tasks
+            </div>
+
+            <div class="stat-value">
+                @completedTasks
+            </div>
+
+        </div>
+
+
+        <div class="card stat-card">
+
+            <div class="stat-label">
+                Overdue Tasks
+            </div>
+
+            <div class="stat-value">
+                @overdueTasks
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <!-- Upcoming Tasks -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2 class="card-title">
+                        Upcoming Tasks
+                    </h2>
+
+                    <span class="text-muted">
+                        Your next tasks
+                    </span>
+                </div>
+
+                <a asp-controller="Tasks"
+                   asp-action="Index">
+                    View all
+                </a>
+
+            </div>
+
+
+            @if (upcomingTasks != null &&
+                 upcomingTasks.Count > 0)
+            {
+                foreach (var task in upcomingTasks)
+                {
+                    <div class="progress-item">
+
+                        <div class="progress-top">
+
+                            <strong>
+                                @task.TaskTitle
+                            </strong>
+
+                            <span class="badge badge-primary">
+                                @task.DueDate.ToString("dd MMM")
+                            </span>
+
+                        </div>
+
+                        <div class="text-muted">
+                            @task.Project?.ProjectName
+                        </div>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        🎉
+                    </div>
+
+                    <h3>
+                        Nothing upcoming
+                    </h3>
+
+                    <p>
+                        You're all caught up.
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- Project Progress -->
+
+        <div class="card">
+
+            <div class="card-header">
+
+                <div>
+                    <h2 class="card-title">
+                        Project Progress
+                    </h2>
+
+                    <span class="text-muted">
+                        Completion by project
+                    </span>
+                </div>
+
+                <a asp-controller="Projects"
+                   asp-action="Index">
+                    View all
+                </a>
+
+            </div>
+
+
+            @if (projectProgress != null &&
+                 projectProgress.Count > 0)
+            {
+                foreach (var project in projectProgress)
+                {
+                    <div class="progress-item">
+
+                        <div class="progress-top">
+
+                            <strong>
+                                @project.ProjectName
+                            </strong>
+
+                            <span>
+                                @project.Progress%
+                            </span>
+
+                        </div>
+
+                        <div class="progress-track">
+
+                            <div class="progress-bar"
+                                 style="width:@project.Progress%;">
+                            </div>
+
+                        </div>
+
+                        <small class="text-muted">
+                            @project.CompletedTasks /
+                            @project.TotalTasks tasks completed
+                        </small>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-state">
+
+                    <div class="empty-icon">
+                        📁
+                    </div>
+
+                    <h3>
+                        No projects yet
+                    </h3>
+
+                    <p>
+                        Create your first project.
+                    </p>
+
+                    <a asp-controller="Projects"
+                       asp-action="Create"
+                       class="btn btn-primary">
+                        Create Project
+                    </a>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>

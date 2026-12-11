@@ -1,0 +1,322 @@
+﻿@model IEnumerable<TaskManagementSystem.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Tasks";
+
+    string selectedStatus =
+        Context.Request.Query["status"].ToString();
+
+    string selectedPriority =
+        Context.Request.Query["priority"].ToString();
+
+    string selectedSortOrder =
+        Context.Request.Query["sortOrder"].ToString();
+}
+
+<div class="container page-wrapper">
+
+    <div class="flex-between">
+
+        <div>
+
+            <h1 class="page-title">
+                My Tasks ✓
+            </h1>
+
+            <p class="page-subtitle">
+                Keep track of what needs to be done.
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + New Task
+        </a>
+
+    </div>
+
+
+    <div class="card filter-card">
+
+        <form asp-action="Index"
+              method="get">
+
+            <div class="filter-grid">
+
+                <div class="filter-item">
+
+                    <label>
+                        Search
+                    </label>
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search task title..."
+                           value="@Context.Request.Query["search"]" />
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="To Do"
+                                selected="@(selectedStatus == "To Do")">
+                            To Do
+                        </option>
+
+                        <option value="In Progress"
+                                selected="@(selectedStatus == "In Progress")">
+                            In Progress
+                        </option>
+
+                        <option value="Completed"
+                                selected="@(selectedStatus == "Completed")">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Priority
+                    </label>
+
+                    <select name="priority">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="Low"
+                                selected="@(selectedPriority == "Low")">
+                            Low
+                        </option>
+
+                        <option value="Medium"
+                                selected="@(selectedPriority == "Medium")">
+                            Medium
+                        </option>
+
+                        <option value="High"
+                                selected="@(selectedPriority == "High")">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Sort
+                    </label>
+
+                    <select name="sortOrder">
+
+                        <option value="">
+                            Default
+                        </option>
+
+                        <option value="dueDate"
+                                selected="@(selectedSortOrder == "dueDate")">
+                            Due Date
+                        </option>
+
+                        <option value="priority"
+                                selected="@(selectedSortOrder == "priority")">
+                            Priority
+                        </option>
+
+                        <option value="title"
+                                selected="@(selectedSortOrder == "title")">
+                            Task Title
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <button type="submit"
+                            class="btn btn-primary full-width">
+                        Apply
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="btn-group mt-20">
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Clear Filters
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="item-grid">
+
+            @foreach (var task in Model)
+            {
+                bool isOverdue =
+                    task.DueDate.Date < DateTime.Today &&
+                    task.Status != "Completed";
+
+
+                <div class="card item-card">
+
+                    <div class="card-header">
+
+                        <h2 class="item-card-title">
+                            @task.TaskTitle
+                        </h2>
+
+
+                        @if (task.Status == "Completed")
+                        {
+                            <span class="badge badge-success">
+                                Completed
+                            </span>
+                        }
+                        else if (task.Status == "In Progress")
+                        {
+                            <span class="badge badge-primary">
+                                In Progress
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">
+                                To Do
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <div class="item-description">
+
+                        @if (string.IsNullOrWhiteSpace(task.Description))
+                        {
+                            <span class="text-muted">
+                                No description provided.
+                            </span>
+                        }
+                        else
+                        {
+                            @task.Description
+                        }
+
+                    </div>
+
+
+                    <div class="item-meta">
+
+                        <span class="badge badge-primary">
+                            @task.Priority Priority
+                        </span>
+
+                        <span class="badge badge-primary">
+                            📁 @task.Project?.ProjectName
+                        </span>
+
+                        @if (isOverdue)
+                        {
+                            <span class="badge badge-danger">
+                                Overdue
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-success">
+                                Due
+                                @task.DueDate.ToString("dd MMM yyyy")
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <div class="item-footer">
+
+                        <small class="text-muted">
+                            Created
+                            @task.CreatedDate.ToString("dd MMM yyyy")
+                        </small>
+
+                        <div class="btn-group">
+
+                            <a asp-action="Details"
+                               asp-route-id="@task.TaskID"
+                               class="btn btn-outline btn-small">
+                                View
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@task.TaskID"
+                               class="btn btn-primary btn-small">
+                                Edit
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                ✓
+            </div>
+
+            <h3>
+                No tasks found
+            </h3>
+
+            <p>
+                Add a task to start tracking your work.
+            </p>
+
+            <a asp-action="Create"
+               class="btn btn-primary">
+                Create Task
+            </a>
+
+        </div>
+    }
+
+</div>

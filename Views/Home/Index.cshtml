@@ -1,0 +1,127 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="container page-wrapper">
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>
+                Turn your plans
+                into progress. 💜
+            </h1>
+
+            <p>
+                Organize projects, track tasks,
+                monitor deadlines, and keep everything
+                in one simple workspace.
+            </p>
+
+            <div class="hero-buttons">
+
+                @if (Context.Session.GetInt32("UserID") != null)
+                {
+                    <a asp-controller="Dashboard"
+                       asp-action="Index"
+                       class="btn btn-primary"
+                       style="background:white;color:#6d28d9;">
+                        Go to Dashboard
+                    </a>
+                }
+                else
+                {
+                    <a asp-controller="Account"
+                       asp-action="Register"
+                       class="btn btn-primary"
+                       style="background:white;color:#6d28d9;">
+                        Get Started
+                    </a>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-secondary">
+                        Login
+                    </a>
+                }
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <h2 class="section-title">
+            Everything you need
+        </h2>
+
+        <p class="section-subtitle">
+            A clean workspace for managing projects
+            and the tasks inside them.
+        </p>
+
+
+        <div class="feature-grid">
+
+            <div class="card feature-card">
+
+                <div class="feature-icon">
+                    📁
+                </div>
+
+                <h3>
+                    Projects
+                </h3>
+
+                <p class="card-text">
+                    Create and organize your projects
+                    with deadlines, status and priority.
+                </p>
+
+            </div>
+
+
+            <div class="card feature-card">
+
+                <div class="feature-icon">
+                    ✓
+                </div>
+
+                <h3>
+                    Tasks
+                </h3>
+
+                <p class="card-text">
+                    Break projects into manageable
+                    tasks and track their progress.
+                </p>
+
+            </div>
+
+
+            <div class="card feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Progress
+                </h3>
+
+                <p class="card-text">
+                    View completed tasks, upcoming
+                    work and project progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>

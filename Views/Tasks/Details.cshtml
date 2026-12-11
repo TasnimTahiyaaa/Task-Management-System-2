@@ -1,0 +1,144 @@
+﻿@model TaskManagementSystem.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Task Details";
+
+    bool isOverdue =
+        Model.DueDate.Date < DateTime.Today &&
+        Model.Status != "Completed";
+}
+
+<div class="container page-wrapper">
+
+    <div class="details-card card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h1>
+                    @Model.TaskTitle
+                </h1>
+
+                <span class="text-muted">
+                    Task Details
+                </span>
+
+            </div>
+
+
+            @if (Model.Status == "Completed")
+            {
+                <span class="badge badge-success">
+                    Completed
+                </span>
+            }
+            else if (Model.Status == "In Progress")
+            {
+                <span class="badge badge-primary">
+                    In Progress
+                </span>
+            }
+            else
+            {
+                <span class="badge badge-warning">
+                    To Do
+                </span>
+            }
+
+        </div>
+
+
+        <dl class="details-list">
+
+            <dt>
+                Description
+            </dt>
+
+            <dd>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "No description provided."
+                    : Model.Description)
+            </dd>
+
+
+            <dt>
+                Project
+            </dt>
+
+            <dd>
+                @Model.Project?.ProjectName
+            </dd>
+
+
+            <dt>
+                Due Date
+            </dt>
+
+            <dd class="@(isOverdue ? "deadline-overdue" : "")">
+
+                @Model.DueDate.ToString("dd MMMM yyyy")
+
+                @if (isOverdue)
+                {
+                    <span>
+                        — Overdue
+                    </span>
+                }
+
+            </dd>
+
+
+            <dt>
+                Priority
+            </dt>
+
+            <dd>
+                @Model.Priority
+            </dd>
+
+
+            <dt>
+                Status
+            </dt>
+
+            <dd>
+                @Model.Status
+            </dd>
+
+
+            <dt>
+                Created
+            </dt>
+
+            <dd>
+                @Model.CreatedDate.ToString("dd MMMM yyyy")
+            </dd>
+
+        </dl>
+
+
+        <div class="btn-group mt-20">
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.TaskID"
+               class="btn btn-primary">
+                Edit Task
+            </a>
+
+            <a asp-action="Delete"
+               asp-route-id="@Model.TaskID"
+               class="btn btn-outline">
+                Delete
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

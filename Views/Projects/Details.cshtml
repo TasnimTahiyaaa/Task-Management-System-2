@@ -1,0 +1,128 @@
+﻿@model TaskManagementSystem.Models.Project
+
+@{
+    ViewData["Title"] = "Project Details";
+}
+
+<div class="container page-wrapper">
+
+    <div class="details-card card">
+
+        <div class="card-header">
+
+            <div>
+
+                <h1>
+                    @Model.ProjectName
+                </h1>
+
+                <span class="text-muted">
+                    Project Details
+                </span>
+
+            </div>
+
+
+            @if (Model.Status == "Completed")
+            {
+                <span class="badge badge-success">
+                    Completed
+                </span>
+            }
+            else if (Model.Status == "In Progress")
+            {
+                <span class="badge badge-primary">
+                    In Progress
+                </span>
+            }
+            else
+            {
+                <span class="badge badge-warning">
+                    Not Started
+                </span>
+            }
+
+        </div>
+
+
+        <dl class="details-list">
+
+            <dt>
+                Description
+            </dt>
+
+            <dd>
+                @(string.IsNullOrWhiteSpace(Model.Description)
+                    ? "No description provided."
+                    : Model.Description)
+            </dd>
+
+
+            <dt>
+                Deadline
+            </dt>
+
+            <dd>
+                @Model.Deadline.ToString("dd MMMM yyyy")
+            </dd>
+
+
+            <dt>
+                Priority
+            </dt>
+
+            <dd>
+                @Model.Priority
+            </dd>
+
+
+            <dt>
+                Status
+            </dt>
+
+            <dd>
+                @Model.Status
+            </dd>
+
+
+            <dt>
+                Created
+            </dt>
+
+            <dd>
+                @Model.CreatedDate.ToString("dd MMMM yyyy")
+            </dd>
+
+        </dl>
+
+
+        <div class="btn-group mt-20">
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.ProjectID"
+               class="btn btn-primary">
+                Edit Project
+            </a>
+
+            <a asp-controller="Tasks"
+               asp-action="Create"
+               class="btn btn-secondary">
+                Add Task
+            </a>
+
+            <a asp-action="Delete"
+               asp-route-id="@Model.ProjectID"
+               class="btn btn-outline">
+                Delete
+            </a>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Back
+            </a>
+
+        </div>
+
+    </div>
+
+</div>

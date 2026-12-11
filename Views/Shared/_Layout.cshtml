@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0" />
+
+    <title>
+        @ViewData["Title"] - Task Management System
+    </title>
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <script>
+            (function () {
+
+                const savedTheme =
+                    localStorage.getItem("theme");
+
+                if (savedTheme === "dark") {
+                    document.documentElement
+                        .classList.add("dark-mode-preload");
+                }
+
+            })();
+    </script>
+
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVIGATION BAR
+         ========================= -->
+
+    <header class="site-header">
+
+        <div class="nav-container">
+
+
+            <!-- BRAND -->
+
+            <a class="brand"
+               asp-controller="Home"
+               asp-action="Index">
+
+                <span class="brand-icon">
+                    ✓
+                </span>
+
+                <span class="brand-text">
+
+                    <span class="brand-name">
+                        Task Manager
+                    </span>
+
+                    <span class="brand-subtitle">
+                        Plan • Track • Complete
+                    </span>
+
+                </span>
+
+            </a>
+
+
+            <!-- NAVIGATION -->
+
+            <nav class="nav-links">
+
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="Index">
+                    Home
+                </a>
+
+
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="Features">
+                    Features
+                </a>
+
+
+                <a class="nav-link"
+                   asp-controller="Home"
+                   asp-action="About">
+                    About
+                </a>
+
+
+                @if (Context.Session.GetInt32("UserID") != null)
+                {
+
+                    <a class="nav-link"
+                       asp-controller="Dashboard"
+                       asp-action="Index">
+                        Dashboard
+                    </a>
+
+
+                    <a class="nav-link"
+                       asp-controller="Projects"
+                       asp-action="Index">
+                        Projects
+                    </a>
+
+
+                    <a class="nav-link"
+                       asp-controller="Tasks"
+                       asp-action="Index">
+                        Tasks
+                    </a>
+
+
+                    <a class="nav-link"
+                       asp-controller="Profile"
+                       asp-action="Index">
+                        Profile
+                    </a>
+
+
+                    <!-- LOGOUT -->
+
+                    <form asp-controller="Account"
+                          asp-action="Logout"
+                          method="post"
+                          class="logout-form">
+
+                        @Html.AntiForgeryToken()
+
+                        <button type="submit"
+                                class="nav-link logout-link">
+
+                            Logout
+
+                        </button>
+
+                    </form>
+
+                }
+                else
+                {
+
+                    <a class="nav-link"
+                       asp-controller="Account"
+                       asp-action="Login">
+                        Login
+                    </a>
+
+
+                    <a class="nav-link"
+                       asp-controller="Account"
+                       asp-action="Register">
+                        Register
+                    </a>
+
+                }
+
+            </nav>
+
+
+            <!-- THEME BUTTON -->
+
+            <div class="nav-actions">
+
+                <button type="button"
+                        id="themeToggle"
+                        class="theme-button">
+
+                    🌙 Dark
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+
+    <main>
+
+
+        <!-- SUCCESS MESSAGE -->
+        @if (TempData["SuccessMessage"] != null)
+        {
+
+            <div class="container"
+                 style="padding-top:20px;">
+
+                <div class="alert alert-success">
+
+                    @TempData["SuccessMessage"]
+
+                </div>
+
+            </div>
+
+        }
+
+
+        <!-- ERROR MESSAGE -->
+        @if (TempData["ErrorMessage"] != null)
+        {
+
+            <div class="container"
+                 style="padding-top:20px;">
+
+                <div class="alert alert-danger">
+
+                    @TempData["ErrorMessage"]
+
+                </div>
+
+            </div>
+
+        }
+
+
+        @RenderBody()
+
+    </main>
+
+
+    <!-- =========================
+         FOOTER
+         ========================= -->
+
+    <footer class="site-footer">
+
+        <div class="container footer-inner">
+
+
+            <div class="footer-text">
+
+                © @DateTime.Now.Year
+
+                <span class="footer-brand">
+                    Task Management System
+                </span>
+
+                <span>
+                    | Developed by Team Zenith
+                </span>
+
+            </div>
+
+
+            <div class="footer-text">
+
+                Built with
+                ASP.NET Core MVC • C#
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================
+         THEME SCRIPT
+         ========================= -->
+
+    <script>
+
+            const themeToggle =
+                document.getElementById("themeToggle");
+
+
+            const savedTheme =
+                localStorage.getItem("theme");
+
+
+            if (savedTheme === "dark") {
+
+                document.body.classList.add(
+                    "dark-theme"
+                );
+
+                themeToggle.textContent =
+                    "☀️ Light";
+
+            }
+            else {
+
+                themeToggle.textContent =
+                    "🌙 Dark";
+
+            }
+
+
+            themeToggle.addEventListener(
+                "click",
+                function () {
+
+                    document.body.classList.toggle(
+                        "dark-theme"
+                    );
+
+
+                    if (
+                        document.body.classList.contains(
+                            "dark-theme"
+                        )
+                    ) {
+
+                        localStorage.setItem(
+                            "theme",
+                            "dark"
+                        );
+
+                        themeToggle.textContent =
+                            "☀️ Light";
+
+                    }
+                    else {
+
+                        localStorage.setItem(
+                            "theme",
+                            "light"
+                        );
+
+                        themeToggle.textContent =
+                            "🌙 Dark";
+
+                    }
+
+                }
+            );
+
+    </script>
+
+
+    @await RenderSectionAsync(
+        "Scripts",
+        required: false
+    )
+
+</body>
+
+</html>

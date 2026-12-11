@@ -1,0 +1,191 @@
+﻿@model TaskManagementSystem.ViewModels.TaskViewModel
+
+@{
+    ViewData["Title"] = "Create Task";
+}
+
+<div class="container page-wrapper">
+
+    <div class="form-card">
+
+        <h1>
+            Create Task ✓
+        </h1>
+
+        <p class="page-subtitle">
+            Add a task to one of your projects.
+        </p>
+
+
+        <form asp-action="Create"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div asp-validation-summary="ModelOnly"></div>
+
+
+            <div class="form-group">
+
+                <label asp-for="TaskTitle"
+                       class="form-label">
+                </label>
+
+                <input asp-for="TaskTitle" />
+
+                <span asp-validation-for="TaskTitle"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Description"
+                       class="form-label">
+                </label>
+
+                <textarea asp-for="Description"></textarea>
+
+                <span asp-validation-for="Description"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="ProjectID"
+                       class="form-label">
+                    Project
+                </label>
+
+                <select asp-for="ProjectID"
+                        asp-items="ViewBag.Projects">
+
+                    <option value="">
+                        Select project
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="ProjectID"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="DueDate"
+                       class="form-label">
+                </label>
+
+                <input asp-for="DueDate"
+                       type="date" />
+
+                <span asp-validation-for="DueDate"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Priority"
+                       class="form-label">
+                </label>
+
+                <select asp-for="Priority">
+
+                    <option value="">
+                        Select priority
+                    </option>
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Priority"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label asp-for="Status"
+                       class="form-label">
+                </label>
+
+                <select asp-for="Status">
+
+                    <option value="">
+                        Select status
+                    </option>
+
+                    <option value="To Do">
+                        To Do
+                    </option>
+
+                    <option value="In Progress">
+                        In Progress
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                </select>
+
+                <span asp-validation-for="Status"
+                      class="field-validation-error">
+                </span>
+
+            </div>
+
+
+            <div class="btn-group">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Create Task
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+
+    @{
+        await Html.RenderPartialAsync(
+            "_ValidationScriptsPartial"
+        );
+    }
+
+}

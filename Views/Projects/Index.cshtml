@@ -1,0 +1,339 @@
+﻿@model IEnumerable<TaskManagementSystem.Models.Project>
+
+@{
+    ViewData["Title"] = "Projects";
+
+    string selectedStatus =
+        Context.Request.Query["status"].ToString();
+
+    string selectedPriority =
+        Context.Request.Query["priority"].ToString();
+
+    string selectedDeadlineFilter =
+        Context.Request.Query["deadlineFilter"].ToString();
+
+    string selectedSortOrder =
+        Context.Request.Query["sortOrder"].ToString();
+}
+
+<div class="container page-wrapper">
+
+    <div class="flex-between">
+
+        <div>
+
+            <h1 class="page-title">
+                My Projects 📁
+            </h1>
+
+            <p class="page-subtitle">
+                Manage your projects and deadlines.
+            </p>
+
+        </div>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + New Project
+        </a>
+
+    </div>
+
+
+    <div class="card filter-card">
+
+        <form asp-action="Index"
+              method="get">
+
+            <div class="filter-grid">
+
+                <div class="filter-item">
+
+                    <label>
+                        Search
+                    </label>
+
+                    <input type="text"
+                           name="search"
+                           placeholder="Search project name..."
+                           value="@Context.Request.Query["search"]" />
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select name="status">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="Not Started"
+                                selected="@(selectedStatus == "Not Started")">
+                            Not Started
+                        </option>
+
+                        <option value="In Progress"
+                                selected="@(selectedStatus == "In Progress")">
+                            In Progress
+                        </option>
+
+                        <option value="Completed"
+                                selected="@(selectedStatus == "Completed")">
+                            Completed
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Priority
+                    </label>
+
+                    <select name="priority">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="Low"
+                                selected="@(selectedPriority == "Low")">
+                            Low
+                        </option>
+
+                        <option value="Medium"
+                                selected="@(selectedPriority == "Medium")">
+                            Medium
+                        </option>
+
+                        <option value="High"
+                                selected="@(selectedPriority == "High")">
+                            High
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Deadline
+                    </label>
+
+                    <select name="deadlineFilter">
+
+                        <option value="">
+                            All
+                        </option>
+
+                        <option value="upcoming"
+                                selected="@(selectedDeadlineFilter == "upcoming")">
+                            Upcoming
+                        </option>
+
+                        <option value="overdue"
+                                selected="@(selectedDeadlineFilter == "overdue")">
+                            Overdue
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label>
+                        Sort
+                    </label>
+
+                    <select name="sortOrder">
+
+                        <option value="">
+                            Default
+                        </option>
+
+                        <option value="deadline"
+                                selected="@(selectedSortOrder == "deadline")">
+                            Deadline
+                        </option>
+
+                        <option value="name"
+                                selected="@(selectedSortOrder == "name")">
+                            Project Name
+                        </option>
+
+                        <option value="priority"
+                                selected="@(selectedSortOrder == "priority")">
+                            Priority
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div class="btn-group mt-20">
+
+                <button type="submit"
+                        class="btn btn-primary">
+                    Search / Filter
+                </button>
+
+                <a asp-action="Index"
+                   class="btn btn-secondary">
+                    Clear
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="item-grid">
+
+            @foreach (var project in Model)
+            {
+                <div class="card item-card">
+
+                    <div class="card-header">
+
+                        <h2 class="item-card-title">
+                            @project.ProjectName
+                        </h2>
+
+                        @if (project.Status == "Completed")
+                        {
+                            <span class="badge badge-success">
+                                Completed
+                            </span>
+                        }
+                        else if (project.Status == "In Progress")
+                        {
+                            <span class="badge badge-primary">
+                                In Progress
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-warning">
+                                Not Started
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <div class="item-description">
+
+                        @if (string.IsNullOrWhiteSpace(project.Description))
+                        {
+                            <span class="text-muted">
+                                No description provided.
+                            </span>
+                        }
+                        else
+                        {
+                            @project.Description
+                        }
+
+                    </div>
+
+
+                    <div class="item-meta">
+
+                        <span class="badge badge-primary">
+                            Priority:
+                            @project.Priority
+                        </span>
+
+                        @if (project.Deadline.Date < DateTime.Today &&
+                             project.Status != "Completed")
+                        {
+                            <span class="badge badge-danger">
+                                Overdue
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-success">
+                                Due:
+                                @project.Deadline.ToString("dd MMM yyyy")
+                            </span>
+                        }
+
+                    </div>
+
+
+                    <div class="item-footer">
+
+                        <small class="text-muted">
+                            Created:
+                            @project.CreatedDate.ToString("dd MMM yyyy")
+                        </small>
+
+                        <div class="btn-group">
+
+                            <a asp-action="Details"
+                               asp-route-id="@project.ProjectID"
+                               class="btn btn-outline btn-small">
+                                View
+                            </a>
+
+                            <a asp-action="Edit"
+                               asp-route-id="@project.ProjectID"
+                               class="btn btn-primary btn-small">
+                                Edit
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+    else
+    {
+        <div class="empty-state">
+
+            <div class="empty-icon">
+                📁
+            </div>
+
+            <h3>
+                No projects found
+            </h3>
+
+            <p>
+                Create a project to get started.
+            </p>
+
+            <a asp-action="Create"
+               class="btn btn-primary">
+                Create Project
+            </a>
+
+        </div>
+    }
+
+</div>
